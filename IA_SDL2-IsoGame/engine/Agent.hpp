@@ -36,6 +36,7 @@ public:
     // an agent with no target just holds still.
     // EXTEND: always seeks the target for now (see seek() below); this is
     // where your steering and decision-making (FSM, decision tree) code goes.
+    Agent();
     void update(float dt, const World &world);
 
     // --- Influence map (per-agent scalar field over the tile grid) --------

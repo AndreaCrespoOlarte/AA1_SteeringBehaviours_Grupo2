@@ -33,6 +33,11 @@ bool canOccupy(const World &world, const Vector2 &center, float radius)
 
 } // namespace
 
+Agent::Agent()
+{
+    
+}
+
 Vector2 Agent::seek(const Vector2 &seekTarget) const
 {
     // Desired velocity: full speed straight at the target.

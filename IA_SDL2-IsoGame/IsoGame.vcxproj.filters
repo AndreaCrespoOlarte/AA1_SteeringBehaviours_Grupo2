@@ -63,6 +63,9 @@
     <ClCompile Include="engine\World.cpp">
       <Filter>Source Files\engine</Filter>
     </ClCompile>
+    <ClCompile Include="SteeringBehaviour.cpp" />
+    <ClCompile Include="CompositeBehaviour.cpp" />
+    <ClCompile Include="SeparationBehaviour.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="core\deltatimer.hpp">
@@ -113,6 +116,9 @@
     <ClInclude Include="engine\WorldObject.hpp">
       <Filter>Source Files\engine</Filter>
     </ClInclude>
+    <ClInclude Include="SteeringBehaviour.h" />
+    <ClInclude Include="CompositeBehaviour.h" />
+    <ClInclude Include="SeparationBehaviour.h" />
   </ItemGroup>
   <ItemGroup>
     <None Include="data\maps\demo.map">
