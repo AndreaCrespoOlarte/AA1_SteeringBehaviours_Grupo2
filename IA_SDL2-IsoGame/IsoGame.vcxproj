@@ -87,7 +87,7 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
-    <ClCompile Include="CompositeBehaviour.cpp" />
+    <ClCompile Include="CompositeBehavior.cpp" />
     <ClCompile Include="main.cpp" />
     <ClCompile Include="core\deltatimer.cpp" />
     <ClCompile Include="core\initclose.cpp" />
@@ -103,11 +103,11 @@
     <ClCompile Include="engine\Game.cpp" />
     <ClCompile Include="engine\MapLoader.cpp" />
     <ClCompile Include="engine\World.cpp" />
-    <ClCompile Include="SeparationBehaviour.cpp" />
-    <ClCompile Include="SteeringBehaviour.cpp" />
+    <ClCompile Include="SeparationBehavior.cpp" />
+    <ClCompile Include="SteeringBehavior.cpp" />
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="CompositeBehaviour.h" />
+    <ClInclude Include="CompositeBehavior.h" />
     <ClInclude Include="core\deltatimer.hpp" />
     <ClInclude Include="core\initclose.hpp" />
     <ClInclude Include="core\logger.hpp" />
@@ -124,8 +124,8 @@
     <ClInclude Include="engine\Vector2.hpp" />
     <ClInclude Include="engine\World.hpp" />
     <ClInclude Include="engine\WorldObject.hpp" />
-    <ClInclude Include="SeparationBehaviour.h" />
-    <ClInclude Include="SteeringBehaviour.h" />
+    <ClInclude Include="SeparationBehavior.h" />
+    <ClInclude Include="SteeringBehavior.h" />
   </ItemGroup>
   <ItemGroup>
     <None Include="data\maps\demo.map" />
