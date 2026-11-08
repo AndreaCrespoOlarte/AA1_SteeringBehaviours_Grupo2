@@ -1,5 +1,5 @@
 #pragma once
-#include "SteeringBehaviour.h"
+#include "SteeringBehavior.h"
 
 class AlignmentBehaviour : SteeringBehaviour
 {

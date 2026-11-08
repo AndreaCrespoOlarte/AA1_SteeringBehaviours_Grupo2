@@ -66,6 +66,7 @@
     <ClCompile Include="SteeringBehavior.cpp" />
     <ClCompile Include="CompositeBehavior.cpp" />
     <ClCompile Include="SeparationBehavior.cpp" />
+    <ClCompile Include="AlignmentBehavior.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="core\deltatimer.hpp">
@@ -119,6 +120,7 @@
     <ClInclude Include="SteeringBehavior.h" />
     <ClInclude Include="CompositeBehavior.h" />
     <ClInclude Include="SeparationBehavior.h" />
+    <ClInclude Include="AlignmentBehavior.h" />
   </ItemGroup>
   <ItemGroup>
     <None Include="data\maps\demo.map">
