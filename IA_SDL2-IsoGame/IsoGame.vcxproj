@@ -87,6 +87,7 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClCompile Include="AlignmentBehavior.cpp" />
     <ClCompile Include="CompositeBehavior.cpp" />
     <ClCompile Include="main.cpp" />
     <ClCompile Include="core\deltatimer.cpp" />
@@ -107,6 +108,7 @@
     <ClCompile Include="SteeringBehavior.cpp" />
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="AlignmentBehavior.h" />
     <ClInclude Include="CompositeBehavior.h" />
     <ClInclude Include="core\deltatimer.hpp" />
     <ClInclude Include="core\initclose.hpp" />
