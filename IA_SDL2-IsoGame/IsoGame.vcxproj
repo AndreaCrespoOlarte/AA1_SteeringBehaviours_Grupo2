@@ -88,6 +88,8 @@
   </ItemDefinitionGroup>
   <ItemGroup>
     <ClCompile Include="AlignmentBehavior.cpp" />
+    <ClCompile Include="ArriveBehaviour.cpp" />
+    <ClCompile Include="CohesionBehaviour.cpp" />
     <ClCompile Include="CompositeBehavior.cpp" />
     <ClCompile Include="main.cpp" />
     <ClCompile Include="core\deltatimer.cpp" />
@@ -109,6 +111,8 @@
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="AlignmentBehavior.h" />
+    <ClInclude Include="ArriveBehaviour.h" />
+    <ClInclude Include="CohesionBehaviour.h" />
     <ClInclude Include="CompositeBehavior.h" />
     <ClInclude Include="core\deltatimer.hpp" />
     <ClInclude Include="core\initclose.hpp" />
