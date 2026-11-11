@@ -6,10 +6,15 @@ ArriveBehaviour::ArriveBehaviour(float _slowingRadius) : slowingRadius(_slowingR
 
 Vector2 ArriveBehaviour::GetSteering(Agent* agent, const World& world)
 {
-	Vector2 toTarget = target - agent->position;
-	float distanceToTarget = distance(target, agent->position);
+	if (!agent->hasTarget)
+	{
+		return Vector2(0.0f, 0.0f); // No target, no steering
+	}
 
-	if (distanceToTarget < 1.0f)
+	Vector2 toTarget = agent->target - agent->position;
+	float distanceToTarget = distance(agent->target, agent->position);
+
+	if (distanceToTarget < 2.0f)
 	{
 		//ya hemos llegado: frenamos del todo
 		return Vector2((Vector2(0.0f, 0.0f) - agent->velocity).truncated(agent->maxForce));

@@ -1,7 +1,8 @@
 #pragma once
 #include "SteeringBehavior.h"
+#include <vector>
 
-class CompositeBehavior : SteeringBehavior
+class CompositeBehavior : public SteeringBehavior
 {
 public:
 	enum class Mode {WeightedBlending, PrioritizedList};

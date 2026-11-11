@@ -33,7 +33,9 @@ Vector2 CohesionBehaviour::GetSteering(Agent* agent, const World& world)
 		return Vector2(0.0f, 0.0f); //ya estamos en el centro
 	}
 
+	float speedFactor = length/neighborRad;
 	Vector2 cohesionDirection = toCenter * (1.0f / length); //normalizado
-	Vector2 desiredVelocity = cohesionDirection * agent->maxSpeed; //Seek al centro de masa
+
+	Vector2 desiredVelocity = cohesionDirection * (agent->maxSpeed * speedFactor); //Seek al centro de masa
 	return Vector2((desiredVelocity - agent->velocity).truncated(agent->maxForce));
 }

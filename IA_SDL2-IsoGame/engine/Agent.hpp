@@ -3,6 +3,8 @@
 #include <vector>
 #include "Vector2.hpp"
 
+class CompositeBehavior; // forward declaration (Agent.cpp includes CompositeBehavior.h)
+
 class World; // forward declaration (Agent.cpp includes World.hpp)
 
 // FILE: a moving agent - the thing students' AI actually drives.
@@ -29,6 +31,8 @@ public:
     // agent's target on click).
     Vector2 target;
     bool    hasTarget = false;
+    
+	CompositeBehavior* behavior = nullptr; // pointer to the agent's steering behavior
 
     // Summary: advance the agent by dt seconds (the per-frame AI tick).
     // Inputs: dt = seconds since last call; world = read-only tile grid/obstacles.

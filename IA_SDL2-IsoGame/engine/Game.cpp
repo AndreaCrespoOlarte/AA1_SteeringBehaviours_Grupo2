@@ -602,9 +602,10 @@ void Game::updateMouseTarget()
     int tileX, tileY;
     world_.worldToTile(worldPos, tileX, tileY);
     if (world_.inBounds(tileX, tileY)) {
-        Agent &selected = world_.agents[selectedAgentIndex_];
-        selected.target = world_.tileCenter(tileX, tileY);
-        selected.hasTarget = true;
+        for (Agent &agent : world_.agents) {
+            agent.target = world_.tileCenter(tileX, tileY);
+            agent.hasTarget = true;
+        }
     }
 }
 

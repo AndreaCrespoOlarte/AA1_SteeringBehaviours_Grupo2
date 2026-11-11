@@ -69,6 +69,7 @@
     <ClCompile Include="AlignmentBehavior.cpp" />
     <ClCompile Include="CohesionBehaviour.cpp" />
     <ClCompile Include="ArriveBehaviour.cpp" />
+    <ClCompile Include="ObstacleBehavior.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="core\deltatimer.hpp">
@@ -125,6 +126,7 @@
     <ClInclude Include="AlignmentBehavior.h" />
     <ClInclude Include="CohesionBehaviour.h" />
     <ClInclude Include="ArriveBehaviour.h" />
+    <ClInclude Include="ObstacleBehavior.h" />
   </ItemGroup>
   <ItemGroup>
     <None Include="data\maps\demo.map">

@@ -4,6 +4,7 @@
 // EXTEND: this is where your own steering behaviours plug in.
 #include "Agent.hpp"
 #include "World.hpp"
+#include "CompositeBehavior.h"
 #include <algorithm>
 
 namespace {
@@ -50,19 +51,22 @@ void Agent::update(float dt, const World &world)
 {
     // EXTEND: for now every agent just seeks its own target here. Replace this
     // with your own steering behaviours (flee, arrive, wander, ...).
-    Vector2 seekTarget = hasTarget ? target : position;
+    //Vector2 seekTarget = hasTarget ? target : position;
 
     // Stop cleanly once we are essentially on the target, to avoid jitter.
     // WATCH OUT: 8.0f is a distance in world units, not tiles - like maxSpeed/
     // maxForce/radius in Agent.hpp, it scales with World::tileSize, so keep it
     // proportional if tileSize ever changes.
-    const float arriveRadius = 8.0f;
+    /* const float arriveRadius = 8.0f;
     if (distance(position, seekTarget) <= arriveRadius) {
         velocity = Vector2(0.0f, 0.0f);
         return;
-    }
+    }*/
 
-    Vector2 steering = seek(seekTarget);
+    Vector2 steering(0.0f, 0.0f);
+    if (behavior != nullptr) {
+        steering = behavior->GetSteering(this, world);
+    }   
 
     // Integrate: acceleration -> velocity (frame-rate independent).
     velocity = (velocity + steering * dt).truncated(maxSpeed);

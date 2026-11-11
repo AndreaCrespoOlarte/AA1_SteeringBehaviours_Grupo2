@@ -11,28 +11,28 @@ Vector2 SeparationBehaviour::GetSteering(Agent* agent, const World& world)
 
 	for (const Agent& other : world.agents)
 	{
+		float dist = distance(agent->position, other.position);
 		if ((&other != agent) &&
 			(distance(agent->position, other.position) < neighborRad))
 		{
-			separationVector = separationVector + (agent->position - other.position); // vector que se aleja del vecino (Flee)
+			Vector2 fleeVector = agent->position - other.position;
+			float pushStrength = 1.0f - (dist / neighborRad); // Això fa que quan més  a prop estiguin els agents, amb més força es separaran
+			separationVector = separationVector + fleeVector.normalized() * pushStrength;
 			neighbors++;
 		}
 	}
 
-	if (neighbors == 0)
+	if (neighbors == 0 || separationVector.lengthSquared() == 0.0f)
 	{
 		return Vector2(0.0f, 0.0f); //si no tiene vecinos devolvemos 0
 	}
 
-	separationVector = separationVector * (1.0f / neighbors);
+	Vector2 desiredVelocity = separationVector * agent->maxSpeed;
 
-	float length = distance(separationVector, Vector2(0.0f, 0.0f));
-	if (length == 0.0f)
+	if (desiredVelocity.lengthSquared() > agent->maxSpeed * agent->maxSpeed)
 	{
-		return Vector2(0.0f, 0.0f);
+		desiredVelocity = desiredVelocity.normalized() * agent->maxSpeed;
 	}
 
-	Vector2 separationDirection = separationVector * (1.0f / length);
-	Vector2 desiredVelocity = separationDirection * agent->maxSpeed;
 	return Vector2((desiredVelocity - agent->velocity).truncated(agent->maxForce));
 }

@@ -1,5 +1,9 @@
 #pragma once
-#include "engine/Agent.hpp"
+#include "engine/Vector2.hpp"
+
+
+class Agent;
+class World;
 
 //La hacemos abstracta pura por que es una interfaz
 class SteeringBehavior

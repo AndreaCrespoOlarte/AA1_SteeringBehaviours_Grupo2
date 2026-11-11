@@ -1,4 +1,5 @@
 #include "CompositeBehavior.h"
+#include "engine/Agent.hpp"
 #include <algorithm>
 
 CompositeBehavior::CompositeBehavior(Mode _mode, float _priorityThreshold)
@@ -31,6 +32,7 @@ Vector2 CompositeBehavior::GetSteering(Agent* agent, const World& world)
 	switch (mode)
 	{
 		case Mode::PrioritizedList:
+		{
 			float minForce = priorityThreshold * agent->maxForce; 
 			for (size_t i = 0; i < children.size(); ++i)
 			{
@@ -40,8 +42,10 @@ Vector2 CompositeBehavior::GetSteering(Agent* agent, const World& world)
 					return steering.truncated(agent->maxForce); 
 			}
 			return Vector2(0.0f, 0.0f);
+		}
 
 		case Mode::WeightedBlending:
+		{
 			Vector2 total(0.0f, 0.0f);
 
 			for (const Child& child : children)
@@ -49,6 +53,7 @@ Vector2 CompositeBehavior::GetSteering(Agent* agent, const World& world)
 				total = total + child.behavior->GetSteering(agent, world) * child.weight; 
 			}
 			return total.truncated(agent->maxForce);
+		}
 	}
 	return Vector2();
 }

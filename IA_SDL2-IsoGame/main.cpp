@@ -8,6 +8,12 @@
 #include "core/initclose.hpp"
 #include "core/logger.hpp"
 #include "engine/Game.hpp"
+#include "CompositeBehavior.h"
+#include "SeparationBehavior.h"
+#include "ArriveBehaviour.h"
+#include "CohesionBehaviour.h"
+#include "AlignmentBehavior.h"
+#include "ObstacleBehavior.h"
 #include <algorithm>
 #include <cmath>
 #include <cstdio>
@@ -126,6 +132,22 @@ int main(int argc, char *argv[])
     // Build the runtime from a data-driven map (size + trees/blocks) ...
     Game game(kMapPath, TILE_SIZE);
 
+    // 1. Creem el comportament principal (Llista de Prioritats)
+    //CompositeBehavior* mainBehavior = new CompositeBehavior(CompositeBehavior::Mode::PrioritizedList);
+
+    // 2. L'evitació d'obstacles és la prioritat absoluta (es posa primer a la llista)
+
+    // 3. Creem el sub-grup de flocking (Barreja per Pesos)
+    CompositeBehavior* flocking = new CompositeBehavior(CompositeBehavior::Mode::WeightedBlending);
+
+    flocking->Add(new ObstacleBehavior(), 5.0f);
+    flocking->Add(new SeparationBehaviour(), 2.0f);
+    flocking->Add(new AlignmentBehaviour(), 1.0f);
+    flocking->Add(new CohesionBehaviour(), 1.0f);
+    flocking->Add(new ArriveBehaviour(), 1.5f);
+
+    // mainBehavior->Add(flocking, 1.0f);
+    
     // ... place a few agents near the middle of the map, close enough
     // together to demo Left/Right agent-cycling at a glance - Click sets
     // the *selected* agent's target (Left/Right picks which one, Click
@@ -137,7 +159,10 @@ int main(int argc, char *argv[])
     // and optionally its own maxSpeed/radius/influence map.
     int centerX = game.world().widthTiles / 2;
     int centerY = game.world().heightTiles / 2;
-    const int spawnOffsets[3][2] = { { 0, 0 }, { -8, -8 }, { 8, 8 } };
+    const int spawnOffsets[20][2] = { { -8, -8 },{ -4, -8 },{ 0, -8 },{ 4, -8 },{ 8, -8 },
+        { -8, -4 },{ -4, -4 },{ 0, -4 },{ 4, -4 },{ 8, -4 },
+        { -8,  0 },{ -4,  0 },{ 0,  0 },{ 4,  0 },{ 8,  0 },
+        { -8,  4 },{ -4,  4 },{ 0,  4 },{ 4,  4 },{ 8,  4 } };
     for (const auto &offset : spawnOffsets) {
         int tileX = centerX + offset[0];
         int tileY = centerY + offset[1];
@@ -145,6 +170,7 @@ int main(int argc, char *argv[])
         Agent agent;
         agent.position = game.world().tileCenter(tileX, tileY);
         paintDemoInfluence(game.world(), agent, tileX, tileY);
+		agent.behavior = flocking; // assign the composite behavior to the agent
         game.world().agents.push_back(agent);
     }
     game.centerCameraOn(game.world().agents[0].position);
