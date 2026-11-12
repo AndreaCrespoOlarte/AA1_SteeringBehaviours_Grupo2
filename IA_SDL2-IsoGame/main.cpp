@@ -142,7 +142,7 @@ int main(int argc, char *argv[])
 
     flocking->Add(new ObstacleBehavior(), 5.0f);
     flocking->Add(new SeparationBehaviour(), 2.0f);
-    flocking->Add(new AlignmentBehaviour(), 1.0f);
+    flocking->Add(new AlignmentBehavior(), 1.0f);
     flocking->Add(new CohesionBehaviour(), 1.0f);
     flocking->Add(new ArriveBehaviour(), 1.5f);
 
