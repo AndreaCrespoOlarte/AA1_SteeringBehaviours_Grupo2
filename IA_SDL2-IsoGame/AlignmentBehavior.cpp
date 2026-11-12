@@ -1,10 +1,10 @@
 #include "AlignmentBehavior.h"
 #include "engine/World.hpp"
 
-AlignmentBehaviour::AlignmentBehaviour(float _neighborRad): neighborRad(_neighborRad)
+AlignmentBehavior::AlignmentBehavior(float _neighborRad): neighborRad(_neighborRad)
 {}
 
-Vector2 AlignmentBehaviour::GetSteering(Agent* agent, const World& world)
+Vector2 AlignmentBehavior::GetSteering(Agent* agent, const World& world)
 {
 	Vector2 velocitySum(0.0f, 0.0f); 
 	int neighbors = 0; 

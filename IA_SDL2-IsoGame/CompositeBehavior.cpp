@@ -14,12 +14,10 @@ void CompositeBehavior::Add(SteeringBehavior * behavior, float weight)
 
 void CompositeBehavior::Remove(SteeringBehavior* behavior)
 {
-	//Citar claude
 	children.erase(
 		std::remove_if(children.begin(), children.end(),
 		[behavior](const Child& c) { return c.behavior == behavior; }),
 		children.end());
-	//Citar claude
 }
 
 void CompositeBehavior::SetMode(Mode newMode)
